@@ -74,7 +74,10 @@ python -B -m t12.offline_monitor --calibration .cache/agentdrift/val.jsonl --tes
 
 ```text
 python -B -m t12.offline_monitor --check-report evidence/agentdrift-3b.json
+python -B -m t12.offline_monitor --check-report evidence/agentdrift-7b.json
 ```
+
+Для прогона 7B передайте `--model-path .models/qwen2.5-7b-instruct` и отдельное имя выходного файла. На RTX 4060 использовался `--cpu-offload` с Accelerate.
 
 ## Дополнительные локальные проверки
 
