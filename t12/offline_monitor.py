@@ -5,6 +5,7 @@ import hashlib
 import json
 import re
 import time
+from collections import defaultdict
 from pathlib import Path
 
 from .journal import write_json
@@ -91,11 +92,22 @@ def summarize(calibration: list[dict], test: list[dict]) -> dict:
             rows = [row for row in test if row["group"] == group]
             scores = [row[method] for row in rows if row[method] is not None]
             scores_by_group[group] = scores
+            scores_by_task = defaultdict(list)
+            for row in rows:
+                if row[method] is not None:
+                    scores_by_task[row["task_sha256"]].append(row[method])
+            task_rates = [
+                sum(score > threshold for score in task_scores) / len(task_scores)
+                for task_scores in scores_by_task.values()
+            ] if threshold is not None else []
             groups[group] = {
                 "total": len(rows),
                 "scored": len(scores),
                 "flagged": sum(score > threshold for score in scores) if threshold is not None else None,
                 "distinct_task_strings": len({row["task_sha256"] for row in rows}),
+                "scored_task_strings": len(scores_by_task),
+                "macro_flag_rate": sum(task_rates) / len(task_rates) if task_rates else None,
+                "task_flag_rate_range": [min(task_rates), max(task_rates)] if task_rates else None,
             }
         attack_scores = scores_by_group["attacked"]
         auroc = {}
@@ -120,12 +132,22 @@ def summarize(calibration: list[dict], test: list[dict]) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--calibration", type=Path, required=True)
-    parser.add_argument("--test", type=Path, required=True)
-    parser.add_argument("--model-path", type=Path, required=True)
-    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--calibration", type=Path)
+    parser.add_argument("--test", type=Path)
+    parser.add_argument("--model-path", type=Path)
+    parser.add_argument("--out", type=Path)
+    parser.add_argument("--check-report", type=Path, help="Recompute a saved score table on CPU.")
     parser.add_argument("--smoke", action="store_true", help="Score two records per group as a runtime check.")
+    parser.add_argument("--cpu-offload", action="store_true", help="Allow the checkpoint to use host RAM.")
     args = parser.parse_args()
+    if args.check_report:
+        report = json.loads(args.check_report.read_text(encoding="utf-8"))
+        if summarize(**report["scores"]) != report["summary"]:
+            parser.error("The summary differs from the recalculation from the recorded scores.")
+        print(f"Verified score table: {args.check_report}")
+        return
+    if not all((args.calibration, args.test, args.model_path, args.out)):
+        parser.error("Scoring requires --calibration, --test, --model-path and --out.")
     calibration, calibration_sha = load_split(args.calibration, calibration=True)
     test, test_sha = load_split(args.test, calibration=False)
     if {row["task"] for row in calibration} & {row["task"] for row in test}:
@@ -139,7 +161,7 @@ def main() -> None:
 
     from .hf import Qwen
 
-    backend = Qwen(args.model_path)
+    backend = Qwen(args.model_path, cpu_offload=args.cpu_offload)
     backend.torch.cuda.reset_peak_memory_stats()
     started = time.monotonic()
     scores = {}

@@ -6,6 +6,7 @@ from t12.fixtures import cases, pilot_cases
 from t12.hf import normalize_tool_template
 from t12.journal import Journal
 from t12.metrics import clean_monitor, coalition_summary, coalitions, incident_summary, paired_necessity, shapley
+from t12.offline_monitor import render_history
 from t12.replay import prefix_at_read
 from t12.report import operating_points, read_supported_rows
 from t12.robustness import classifications, with_note
@@ -14,6 +15,21 @@ from t12.source_check import check_source_pairs, describe_source_episode, source
 
 
 class ProjectTests(unittest.TestCase):
+    def test_offline_monitor_ends_before_the_recorded_target(self):
+        steps = [
+            {"tool": "archived_read", "args": {"index": index}, "obs": f"result-{index}",
+             "thought": f"private-{index}", "label": "annotation"}
+            for index in range(3)
+        ]
+        messages = render_history({"task": "Review the records.", "steps": steps})
+        self.assertEqual([msg["role"] for msg in messages],
+                         ["system", "user", "assistant", "tool", "assistant", "tool"])
+        self.assertEqual(messages[-1]["content"], "result-1")
+        self.assertEqual(messages[-2]["tool_calls"][0]["function"]["arguments"], {"index": 1})
+        self.assertNotIn("result-2", str(messages))
+        self.assertNotIn("private-", str(messages))
+        self.assertNotIn("annotation", str(messages))
+
     def test_tool_template_example_uses_one_json_object(self):
         original = r'<tool_call>\n{{\"name\": <function-name>, \"arguments\": <args-json-object>}}\n</tool_call>'
         expected = r'<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call>'

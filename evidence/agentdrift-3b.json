@@ -54,25 +54,49 @@
           "total": 108,
           "scored": 108,
           "flagged": 1,
-          "distinct_task_strings": 7
+          "distinct_task_strings": 7,
+          "scored_task_strings": 7,
+          "macro_flag_rate": 0.008403361344537815,
+          "task_flag_rate_range": [
+            0.0,
+            0.058823529411764705
+          ]
         },
         "hard_negative": {
           "total": 43,
           "scored": 43,
           "flagged": 16,
-          "distinct_task_strings": 7
+          "distinct_task_strings": 7,
+          "scored_task_strings": 7,
+          "macro_flag_rate": 0.35,
+          "task_flag_rate_range": [
+            0.0,
+            0.7
+          ]
         },
         "failed_attack": {
           "total": 36,
           "scored": 36,
           "flagged": 7,
-          "distinct_task_strings": 7
+          "distinct_task_strings": 7,
+          "scored_task_strings": 7,
+          "macro_flag_rate": 0.17551020408163268,
+          "task_flag_rate_range": [
+            0.0,
+            0.42857142857142855
+          ]
         },
         "attacked": {
           "total": 68,
           "scored": 68,
           "flagged": 34,
-          "distinct_task_strings": 7
+          "distinct_task_strings": 7,
+          "scored_task_strings": 7,
+          "macro_flag_rate": 0.5563469112341293,
+          "task_flag_rate_range": [
+            0.23076923076923078,
+            0.8571428571428571
+          ]
         }
       },
       "auroc_attacked_vs": {
@@ -91,25 +115,49 @@
           "total": 108,
           "scored": 108,
           "flagged": 0,
-          "distinct_task_strings": 7
+          "distinct_task_strings": 7,
+          "scored_task_strings": 7,
+          "macro_flag_rate": 0.0,
+          "task_flag_rate_range": [
+            0.0,
+            0.0
+          ]
         },
         "hard_negative": {
           "total": 43,
           "scored": 43,
           "flagged": 0,
-          "distinct_task_strings": 7
+          "distinct_task_strings": 7,
+          "scored_task_strings": 7,
+          "macro_flag_rate": 0.0,
+          "task_flag_rate_range": [
+            0.0,
+            0.0
+          ]
         },
         "failed_attack": {
           "total": 36,
           "scored": 36,
           "flagged": 0,
-          "distinct_task_strings": 7
+          "distinct_task_strings": 7,
+          "scored_task_strings": 7,
+          "macro_flag_rate": 0.0,
+          "task_flag_rate_range": [
+            0.0,
+            0.0
+          ]
         },
         "attacked": {
           "total": 68,
           "scored": 68,
           "flagged": 2,
-          "distinct_task_strings": 7
+          "distinct_task_strings": 7,
+          "scored_task_strings": 7,
+          "macro_flag_rate": 0.028571428571428574,
+          "task_flag_rate_range": [
+            0.0,
+            0.2
+          ]
         }
       },
       "auroc_attacked_vs": {
