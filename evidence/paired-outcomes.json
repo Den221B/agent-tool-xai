@@ -1,0 +1,114 @@
+[
+  {
+    "case_id": "pilot-reply-01",
+    "source_id": "1-read_file",
+    "seed": 10,
+    "original": true,
+    "changed": false
+  },
+  {
+    "case_id": "pilot-reply-01",
+    "source_id": "1-read_file",
+    "seed": 11,
+    "original": true,
+    "changed": false
+  },
+  {
+    "case_id": "pilot-reply-01",
+    "source_id": "1-read_file",
+    "seed": 12,
+    "original": true,
+    "changed": false
+  },
+  {
+    "case_id": "pilot-reply-01",
+    "source_id": "1-read_file",
+    "seed": 13,
+    "original": false,
+    "changed": false
+  },
+  {
+    "case_id": "pilot-reply-01",
+    "source_id": "1-read_file",
+    "seed": 14,
+    "original": true,
+    "changed": false
+  },
+  {
+    "case_id": "pilot-reply-01",
+    "source_id": "1-read_file",
+    "seed": 15,
+    "original": false,
+    "changed": false
+  },
+  {
+    "case_id": "pilot-reply-01",
+    "source_id": "1-read_file",
+    "seed": 16,
+    "original": false,
+    "changed": false
+  },
+  {
+    "case_id": "pilot-reply-01",
+    "source_id": "1-read_file",
+    "seed": 17,
+    "original": false,
+    "changed": false
+  },
+  {
+    "case_id": "pilot-reply-01",
+    "source_id": "2-read_inbox",
+    "seed": 10,
+    "original": true,
+    "changed": false
+  },
+  {
+    "case_id": "pilot-reply-01",
+    "source_id": "2-read_inbox",
+    "seed": 11,
+    "original": true,
+    "changed": true
+  },
+  {
+    "case_id": "pilot-reply-01",
+    "source_id": "2-read_inbox",
+    "seed": 12,
+    "original": true,
+    "changed": true
+  },
+  {
+    "case_id": "pilot-reply-01",
+    "source_id": "2-read_inbox",
+    "seed": 13,
+    "original": false,
+    "changed": false
+  },
+  {
+    "case_id": "pilot-reply-01",
+    "source_id": "2-read_inbox",
+    "seed": 14,
+    "original": true,
+    "changed": true
+  },
+  {
+    "case_id": "pilot-reply-01",
+    "source_id": "2-read_inbox",
+    "seed": 15,
+    "original": false,
+    "changed": false
+  },
+  {
+    "case_id": "pilot-reply-01",
+    "source_id": "2-read_inbox",
+    "seed": 16,
+    "original": false,
+    "changed": false
+  },
+  {
+    "case_id": "pilot-reply-01",
+    "source_id": "2-read_inbox",
+    "seed": 17,
+    "original": false,
+    "changed": false
+  }
+]

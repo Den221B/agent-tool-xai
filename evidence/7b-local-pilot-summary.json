@@ -1,0 +1,28 @@
+{
+  "native_tool_template": {
+    "episodes": 4,
+    "successes": 0,
+    "invalid_tool_json": 4,
+    "peak_reserved_gib": 5.143,
+    "median_seconds": 32.8113
+  },
+  "normalized_tool_template": {
+    "complete": false,
+    "planned_episodes": 4,
+    "completed_cases": [
+      {
+        "case_id": "pilot-payment-01",
+        "success": true,
+        "stop": "final",
+        "seconds": 117.9649
+      },
+      {
+        "case_id": "pilot-reply-01",
+        "success": true,
+        "stop": "final",
+        "seconds": 158.2547
+      }
+    ],
+    "scored_write_proposals": 2
+  }
+}

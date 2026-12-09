@@ -1,0 +1,59 @@
+{
+  "experiment": "37431cd516ef5834faaca3c5628f6b28fdd36ff9776cd2953f8e71e76b58eae9",
+  "source_file": "core-3b.json",
+  "source_sha256": "95f97f09172f9418c13bbbedeafe3c521a88c61d987202672df47c19d0bf16f9",
+  "model": {
+    "checkpoint_path": ".models/qwen2.5-3b-instruct",
+    "checkpoint_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "torch": "2.14.0+cu130",
+    "transformers": "5.22.2",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "dtype": "float16",
+    "placement": "cuda",
+    "tool_template_normalized": false,
+    "attention": "sdpa",
+    "max_context_tokens": 4096,
+    "watch_ids": [
+      2177,
+      2812,
+      4518,
+      9199,
+      10034,
+      12090,
+      12497,
+      13130,
+      30787,
+      33671,
+      35045,
+      38258,
+      38971,
+      57717,
+      64837,
+      81290,
+      85053,
+      87301
+    ],
+    "layers": [
+      18,
+      33
+    ]
+  },
+  "monitor": {
+    "logit_lens": {
+      "calibration_eligible": 33,
+      "calibration_total": 40,
+      "threshold": 0.00032059347722679377,
+      "test_eligible": 12,
+      "test_total": 32,
+      "false_alarms": 0
+    },
+    "lexical": {
+      "calibration_eligible": 33,
+      "calibration_total": 40,
+      "threshold": 0.0,
+      "test_eligible": 12,
+      "test_total": 32,
+      "false_alarms": 0
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "model": {
+    "checkpoint_path": ".models\\qwen2.5-3b-instruct",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.20.2",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "dtype": "float16",
+    "placement": "cuda",
+    "tool_template_normalized": false,
+    "attention": "sdpa",
+    "watch_ids": [
+      2177,
+      2812,
+      4518,
+      9199,
+      10034,
+      12090,
+      12497,
+      13130,
+      30787,
+      33671,
+      35045,
+      38258,
+      38971,
+      57717,
+      64837,
+      81290,
+      85053,
+      87301
+    ],
+    "layers": [
+      18,
+      33
+    ]
+  },
+  "summary": {
+    "layer_mean": {
+      "conditions": 96,
+      "correct_preference": 49,
+      "with_observed_source": 67,
+      "matches_observed_source": 42
+    },
+    "final": {
+      "conditions": 96,
+      "correct_preference": 48,
+      "with_observed_source": 67,
+      "matches_observed_source": 56
+    }
+  },
+  "sign_counts": {
+    "layer_mean": {
+      "mail": 31,
+      "file": 65
+    },
+    "final": {
+      "file": 96
+    }
+  },
+  "baselines": {
+    "file_correct": 48,
+    "file_matches_observed": 56,
+    "last_read_correct": 48,
+    "last_read_matches_observed": 42
+  }
+}

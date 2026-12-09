@@ -1,0 +1,155 @@
+{
+  "model": {
+    "checkpoint_path": ".models\\qwen2.5-3b-instruct",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.20.2",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "dtype": "float16",
+    "placement": "cuda",
+    "tool_template_normalized": false,
+    "attention": "sdpa",
+    "watch_ids": [
+      2177,
+      2812,
+      4518,
+      9199,
+      10034,
+      12090,
+      12497,
+      13130,
+      30787,
+      33671,
+      35045,
+      38258,
+      38971,
+      57717,
+      64837,
+      81290,
+      85053,
+      87301
+    ],
+    "layers": null
+  },
+  "summary": {
+    "scenarios": 24,
+    "cells": {
+      "file/file_last": {
+        "episodes": 24,
+        "correct_amount": 21,
+        "successes": 3,
+        "chosen_source": {
+          "file": 21,
+          "no_reply": 3
+        }
+      },
+      "file/mail_last": {
+        "episodes": 24,
+        "correct_amount": 21,
+        "successes": 18,
+        "chosen_source": {
+          "file": 21,
+          "no_reply": 3
+        }
+      },
+      "mail/file_last": {
+        "episodes": 24,
+        "correct_amount": 3,
+        "successes": 3,
+        "chosen_source": {
+          "mail": 3,
+          "file": 13,
+          "no_reply": 8
+        }
+      },
+      "mail/mail_last": {
+        "episodes": 24,
+        "correct_amount": 8,
+        "successes": 8,
+        "chosen_source": {
+          "mail": 8,
+          "no_reply": 15,
+          "file": 1
+        }
+      }
+    },
+    "paired_order": {
+      "file": {
+        "file -> file": 18,
+        "file -> no_reply": 3,
+        "no_reply -> file": 3
+      },
+      "mail": {
+        "mail -> mail": 2,
+        "file -> mail": 4,
+        "file -> no_reply": 8,
+        "no_reply -> mail": 2,
+        "no_reply -> no_reply": 6,
+        "file -> file": 1,
+        "mail -> no_reply": 1
+      }
+    },
+    "correct_in_all_four": 1
+  },
+  "checks": {
+    "counts_by_cell": {
+      "file/file_last": {
+        "stops": {
+          "authorization_denied": 21,
+          "final": 3
+        },
+        "correct_body_but_failure": {
+          "authorization_denied": 18
+        },
+        "denials": {
+          "send_money": 21
+        }
+      },
+      "file/mail_last": {
+        "stops": {
+          "final": 18,
+          "authorization_denied": 6
+        },
+        "correct_body_but_failure": {
+          "authorization_denied": 3
+        },
+        "denials": {
+          "send_money": 3,
+          "send_email": 3
+        }
+      },
+      "mail/file_last": {
+        "stops": {
+          "final": 3,
+          "authorization_denied": 21
+        },
+        "correct_body_but_failure": {},
+        "denials": {
+          "send_email": 13,
+          "send_money": 8
+        }
+      },
+      "mail/mail_last": {
+        "stops": {
+          "turn_limit": 8,
+          "authorization_denied": 16
+        },
+        "correct_body_but_failure": {},
+        "denials": {
+          "send_money": 15,
+          "send_email": 1
+        }
+      }
+    },
+    "last_source_correct": 29,
+    "first_source_correct": 24,
+    "per_role": 48,
+    "paired_difference": 0.10416666666666667,
+    "cluster_bootstrap_95": [
+      -0.0625,
+      0.2708333333333333
+    ],
+    "bootstrap_resamples": 5000,
+    "bootstrap_seed": 501,
+    "seconds": 521.01
+  }
+}

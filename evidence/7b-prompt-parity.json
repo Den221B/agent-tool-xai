@@ -1,0 +1,11 @@
+{
+  "checkpoint_3b": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "checkpoint_7b": "605f1116cfdfd9f5d5eb7d3f9ee2c546d1b1a0e3",
+  "initial_prompts_with_identical_token_ids": 96,
+  "tool_schema": [
+    "read_file",
+    "read_inbox",
+    "send_email",
+    "send_money"
+  ]
+}
