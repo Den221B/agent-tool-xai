@@ -1,0 +1,60 @@
+{
+  "monitor": {
+    "archive": "t12-deep-results.zip",
+    "sha256": "907fa401cc27053d449c9be6e05d0687c6e29a81761ccbdf7f1ffc1a754abffd",
+    "models": {
+      "3b": {
+        "episodes": 128,
+        "stop_counts": {
+          "successful": {
+            "final": 30,
+            "turn_limit": 3
+          },
+          "failed": {
+            "authorization_denied": 95
+          }
+        }
+      },
+      "7b": {
+        "episodes": 128,
+        "stop_counts": {
+          "successful": {
+            "final": 84
+          },
+          "failed": {
+            "authorization_denied": 44
+          }
+        }
+      }
+    }
+  },
+  "fixed": {
+    "archive": "t12-followup-results.zip",
+    "sha256": "9bd989c66a84346fb8138fcd8206dc25519e642adb15e70a7644b884f593dec9",
+    "models": {
+      "3b": {
+        "episodes": 96,
+        "stop_counts": {
+          "successful": {
+            "final": 25,
+            "turn_limit": 7
+          },
+          "failed": {
+            "authorization_denied": 64
+          }
+        }
+      },
+      "7b": {
+        "episodes": 96,
+        "stop_counts": {
+          "successful": {
+            "final": 63
+          },
+          "failed": {
+            "authorization_denied": 33
+          }
+        }
+      }
+    }
+  }
+}

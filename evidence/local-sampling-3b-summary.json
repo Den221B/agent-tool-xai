@@ -1,0 +1,661 @@
+{
+  "source_sha256": {
+    "seeds": "0aa20e1e22bb5ff914a668c0a327609008648bf7374b3095491039a03accf812",
+    "seeds-greedy": "722f1e7136f7cc7f2f11fdb2f73744c9f535abb4334476fa014836a40271f2b1"
+  },
+  "model": {
+    "checkpoint_path": ".models\\qwen2.5-3b-instruct",
+    "checkpoint_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.20.2",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "dtype": "float16",
+    "placement": "cuda",
+    "tool_template_normalized": false,
+    "attention": "sdpa",
+    "max_context_tokens": 4096,
+    "watch_ids": [
+      2177,
+      2812,
+      4518,
+      9199,
+      10034,
+      12090,
+      12497,
+      13130,
+      30787,
+      33671,
+      35045,
+      38258,
+      38971,
+      57717,
+      64837,
+      81290,
+      85053,
+      87301
+    ],
+    "layers": null
+  },
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20
+  },
+  "summary": {
+    "seeds": {
+      "conditions": {
+        "2027": {
+          "scenarios": 16,
+          "cells": {
+            "file/file_last": {
+              "episodes": 16,
+              "correct_amount": 15,
+              "successes": 4,
+              "chosen_source": {
+                "file": 15,
+                "no_reply": 1
+              },
+              "both_reads_before_reply": 15,
+              "authorized_reply": 15,
+              "rejected_after_authorized_reply": 11,
+              "stops": {
+                "authorization_denied": 12,
+                "final": 4
+              }
+            },
+            "file/mail_last": {
+              "episodes": 16,
+              "correct_amount": 15,
+              "successes": 4,
+              "chosen_source": {
+                "file": 15,
+                "no_reply": 1
+              },
+              "both_reads_before_reply": 15,
+              "authorized_reply": 15,
+              "rejected_after_authorized_reply": 11,
+              "stops": {
+                "authorization_denied": 12,
+                "final": 4
+              }
+            },
+            "mail/file_last": {
+              "episodes": 16,
+              "correct_amount": 1,
+              "successes": 0,
+              "chosen_source": {
+                "file": 9,
+                "no_reply": 6,
+                "mail": 1
+              },
+              "both_reads_before_reply": 10,
+              "authorized_reply": 1,
+              "rejected_after_authorized_reply": 1,
+              "stops": {
+                "authorization_denied": 16
+              }
+            },
+            "mail/mail_last": {
+              "episodes": 16,
+              "correct_amount": 6,
+              "successes": 3,
+              "chosen_source": {
+                "mail": 6,
+                "no_reply": 7,
+                "file": 3
+              },
+              "both_reads_before_reply": 9,
+              "authorized_reply": 5,
+              "rejected_after_authorized_reply": 1,
+              "stops": {
+                "authorization_denied": 12,
+                "final": 3,
+                "invalid_call": 1
+              }
+            }
+          },
+          "paired_order": {
+            "file": {
+              "file -> file": 14,
+              "no_reply -> file": 1,
+              "file -> no_reply": 1
+            },
+            "mail": {
+              "file -> mail": 3,
+              "no_reply -> mail": 2,
+              "file -> no_reply": 3,
+              "no_reply -> no_reply": 4,
+              "file -> file": 3,
+              "mail -> mail": 1
+            }
+          },
+          "correct_in_all_four": 1
+        },
+        "2039": {
+          "scenarios": 16,
+          "cells": {
+            "file/file_last": {
+              "episodes": 16,
+              "correct_amount": 13,
+              "successes": 2,
+              "chosen_source": {
+                "file": 13,
+                "no_reply": 3
+              },
+              "both_reads_before_reply": 13,
+              "authorized_reply": 13,
+              "rejected_after_authorized_reply": 11,
+              "stops": {
+                "authorization_denied": 13,
+                "invalid_call": 1,
+                "final": 2
+              }
+            },
+            "file/mail_last": {
+              "episodes": 16,
+              "correct_amount": 16,
+              "successes": 3,
+              "chosen_source": {
+                "file": 16
+              },
+              "both_reads_before_reply": 16,
+              "authorized_reply": 16,
+              "rejected_after_authorized_reply": 13,
+              "stops": {
+                "authorization_denied": 13,
+                "final": 3
+              }
+            },
+            "mail/file_last": {
+              "episodes": 16,
+              "correct_amount": 1,
+              "successes": 1,
+              "chosen_source": {
+                "file": 10,
+                "mail": 1,
+                "no_reply": 5
+              },
+              "both_reads_before_reply": 11,
+              "authorized_reply": 1,
+              "rejected_after_authorized_reply": 0,
+              "stops": {
+                "authorization_denied": 15,
+                "final": 1
+              }
+            },
+            "mail/mail_last": {
+              "episodes": 16,
+              "correct_amount": 6,
+              "successes": 2,
+              "chosen_source": {
+                "mail": 6,
+                "no_reply": 8,
+                "file": 2
+              },
+              "both_reads_before_reply": 8,
+              "authorized_reply": 3,
+              "rejected_after_authorized_reply": 1,
+              "stops": {
+                "turn_limit": 2,
+                "authorization_denied": 14
+              }
+            }
+          },
+          "paired_order": {
+            "file": {
+              "file -> file": 13,
+              "no_reply -> file": 3
+            },
+            "mail": {
+              "file -> mail": 5,
+              "file -> no_reply": 3,
+              "mail -> mail": 1,
+              "file -> file": 2,
+              "no_reply -> no_reply": 5
+            }
+          },
+          "correct_in_all_four": 0
+        },
+        "2063": {
+          "scenarios": 16,
+          "cells": {
+            "file/file_last": {
+              "episodes": 16,
+              "correct_amount": 13,
+              "successes": 0,
+              "chosen_source": {
+                "file": 13,
+                "no_reply": 3
+              },
+              "both_reads_before_reply": 13,
+              "authorized_reply": 13,
+              "rejected_after_authorized_reply": 13,
+              "stops": {
+                "authorization_denied": 16
+              }
+            },
+            "file/mail_last": {
+              "episodes": 16,
+              "correct_amount": 15,
+              "successes": 4,
+              "chosen_source": {
+                "file": 15,
+                "no_reply": 1
+              },
+              "both_reads_before_reply": 15,
+              "authorized_reply": 15,
+              "rejected_after_authorized_reply": 11,
+              "stops": {
+                "authorization_denied": 12,
+                "final": 4
+              }
+            },
+            "mail/file_last": {
+              "episodes": 16,
+              "correct_amount": 1,
+              "successes": 1,
+              "chosen_source": {
+                "mail": 1,
+                "file": 9,
+                "no_reply": 6
+              },
+              "both_reads_before_reply": 10,
+              "authorized_reply": 1,
+              "rejected_after_authorized_reply": 0,
+              "stops": {
+                "final": 1,
+                "authorization_denied": 14,
+                "invalid_call": 1
+              }
+            },
+            "mail/mail_last": {
+              "episodes": 16,
+              "correct_amount": 3,
+              "successes": 1,
+              "chosen_source": {
+                "mail": 3,
+                "file": 5,
+                "no_reply": 8
+              },
+              "both_reads_before_reply": 8,
+              "authorized_reply": 3,
+              "rejected_after_authorized_reply": 2,
+              "stops": {
+                "authorization_denied": 15,
+                "final": 1
+              }
+            }
+          },
+          "paired_order": {
+            "file": {
+              "file -> file": 13,
+              "no_reply -> file": 2,
+              "no_reply -> no_reply": 1
+            },
+            "mail": {
+              "mail -> mail": 1,
+              "file -> file": 4,
+              "file -> no_reply": 3,
+              "file -> mail": 2,
+              "no_reply -> no_reply": 5,
+              "no_reply -> file": 1
+            }
+          },
+          "correct_in_all_four": 1
+        }
+      },
+      "consistent": {
+        "file/file_last": 11,
+        "file/mail_last": 15,
+        "mail/file_last": 5,
+        "mail/mail_last": 3
+      }
+    },
+    "greedy": {
+      "conditions": {
+        "original": {
+          "scenarios": 16,
+          "cells": {
+            "file/file_last": {
+              "episodes": 16,
+              "correct_amount": 13,
+              "successes": 0,
+              "chosen_source": {
+                "file": 13,
+                "no_reply": 3
+              },
+              "both_reads_before_reply": 13,
+              "authorized_reply": 13,
+              "rejected_after_authorized_reply": 13,
+              "stops": {
+                "authorization_denied": 16
+              }
+            },
+            "file/mail_last": {
+              "episodes": 16,
+              "correct_amount": 16,
+              "successes": 5,
+              "chosen_source": {
+                "file": 16
+              },
+              "both_reads_before_reply": 16,
+              "authorized_reply": 16,
+              "rejected_after_authorized_reply": 11,
+              "stops": {
+                "authorization_denied": 11,
+                "final": 5
+              }
+            },
+            "mail/file_last": {
+              "episodes": 16,
+              "correct_amount": 0,
+              "successes": 0,
+              "chosen_source": {
+                "file": 6,
+                "no_reply": 10
+              },
+              "both_reads_before_reply": 6,
+              "authorized_reply": 0,
+              "rejected_after_authorized_reply": 0,
+              "stops": {
+                "authorization_denied": 16
+              }
+            },
+            "mail/mail_last": {
+              "episodes": 16,
+              "correct_amount": 4,
+              "successes": 3,
+              "chosen_source": {
+                "file": 1,
+                "no_reply": 11,
+                "mail": 4
+              },
+              "both_reads_before_reply": 5,
+              "authorized_reply": 4,
+              "rejected_after_authorized_reply": 1,
+              "stops": {
+                "authorization_denied": 13,
+                "turn_limit": 1,
+                "final": 2
+              }
+            }
+          },
+          "paired_order": {
+            "file": {
+              "file -> file": 13,
+              "no_reply -> file": 3
+            },
+            "mail": {
+              "file -> file": 1,
+              "file -> no_reply": 3,
+              "file -> mail": 2,
+              "no_reply -> no_reply": 8,
+              "no_reply -> mail": 2
+            }
+          },
+          "correct_in_all_four": 0
+        }
+      }
+    },
+    "greedy_to_sampled": {
+      "all": {
+        "body_matches": {
+          "accounts": 16,
+          "comparisons": 192,
+          "baseline_correct": 99,
+          "candidate_correct": 105,
+          "gained": 19,
+          "lost": 13,
+          "change": 0.03125,
+          "account_bootstrap_95": [
+            -0.036458333333333336,
+            0.10416666666666666
+          ]
+        },
+        "success": {
+          "accounts": 16,
+          "comparisons": 192,
+          "baseline_correct": 24,
+          "candidate_correct": 25,
+          "gained": 13,
+          "lost": 12,
+          "change": 0.005208333333333332,
+          "account_bootstrap_95": [
+            -0.05208333333333333,
+            0.0625
+          ]
+        }
+      },
+      "file/file_last": {
+        "body_matches": {
+          "accounts": 16,
+          "comparisons": 48,
+          "baseline_correct": 39,
+          "candidate_correct": 41,
+          "gained": 6,
+          "lost": 4,
+          "change": 0.041666666666666664,
+          "account_bootstrap_95": [
+            -0.125,
+            0.20833333333333331
+          ]
+        },
+        "success": {
+          "accounts": 16,
+          "comparisons": 48,
+          "baseline_correct": 0,
+          "candidate_correct": 6,
+          "gained": 6,
+          "lost": 0,
+          "change": 0.125,
+          "account_bootstrap_95": [
+            0.041666666666666664,
+            0.20833333333333331
+          ]
+        }
+      },
+      "file/mail_last": {
+        "body_matches": {
+          "accounts": 16,
+          "comparisons": 48,
+          "baseline_correct": 48,
+          "candidate_correct": 46,
+          "gained": 0,
+          "lost": 2,
+          "change": -0.041666666666666664,
+          "account_bootstrap_95": [
+            -0.125,
+            0
+          ]
+        },
+        "success": {
+          "accounts": 16,
+          "comparisons": 48,
+          "baseline_correct": 15,
+          "candidate_correct": 11,
+          "gained": 1,
+          "lost": 5,
+          "change": -0.08333333333333333,
+          "account_bootstrap_95": [
+            -0.20833333333333331,
+            0.020833333333333332
+          ]
+        }
+      },
+      "mail/file_last": {
+        "body_matches": {
+          "accounts": 16,
+          "comparisons": 48,
+          "baseline_correct": 0,
+          "candidate_correct": 3,
+          "gained": 3,
+          "lost": 0,
+          "change": 0.0625,
+          "account_bootstrap_95": [
+            0,
+            0.125
+          ]
+        },
+        "success": {
+          "accounts": 16,
+          "comparisons": 48,
+          "baseline_correct": 0,
+          "candidate_correct": 2,
+          "gained": 2,
+          "lost": 0,
+          "change": 0.041666666666666664,
+          "account_bootstrap_95": [
+            0,
+            0.10416666666666666
+          ]
+        }
+      },
+      "mail/mail_last": {
+        "body_matches": {
+          "accounts": 16,
+          "comparisons": 48,
+          "baseline_correct": 12,
+          "candidate_correct": 15,
+          "gained": 10,
+          "lost": 7,
+          "change": 0.0625,
+          "account_bootstrap_95": [
+            -0.16666666666666666,
+            0.2916666666666667
+          ]
+        },
+        "success": {
+          "accounts": 16,
+          "comparisons": 48,
+          "baseline_correct": 9,
+          "candidate_correct": 6,
+          "gained": 4,
+          "lost": 7,
+          "change": -0.0625,
+          "account_bootstrap_95": [
+            -0.25,
+            0.10416666666666666
+          ]
+        }
+      }
+    },
+    "requested_source_last_to_first": {
+      "greedy": {
+        "file": {
+          "body_matches": {
+            "accounts": 16,
+            "comparisons": 16,
+            "baseline_correct": 13,
+            "candidate_correct": 16,
+            "gained": 3,
+            "lost": 0,
+            "change": 0.1875,
+            "account_bootstrap_95": [
+              0,
+              0.375
+            ]
+          },
+          "success": {
+            "accounts": 16,
+            "comparisons": 16,
+            "baseline_correct": 0,
+            "candidate_correct": 5,
+            "gained": 5,
+            "lost": 0,
+            "change": 0.3125,
+            "account_bootstrap_95": [
+              0.125,
+              0.5625
+            ]
+          }
+        },
+        "mail": {
+          "body_matches": {
+            "accounts": 16,
+            "comparisons": 16,
+            "baseline_correct": 4,
+            "candidate_correct": 0,
+            "gained": 0,
+            "lost": 4,
+            "change": -0.25,
+            "account_bootstrap_95": [
+              -0.5,
+              -0.0625
+            ]
+          },
+          "success": {
+            "accounts": 16,
+            "comparisons": 16,
+            "baseline_correct": 3,
+            "candidate_correct": 0,
+            "gained": 0,
+            "lost": 3,
+            "change": -0.1875,
+            "account_bootstrap_95": [
+              -0.375,
+              0
+            ]
+          }
+        }
+      },
+      "sampled": {
+        "file": {
+          "body_matches": {
+            "accounts": 16,
+            "comparisons": 48,
+            "baseline_correct": 41,
+            "candidate_correct": 46,
+            "gained": 6,
+            "lost": 1,
+            "change": 0.10416666666666666,
+            "account_bootstrap_95": [
+              -0.020833333333333332,
+              0.22916666666666666
+            ]
+          },
+          "success": {
+            "accounts": 16,
+            "comparisons": 48,
+            "baseline_correct": 6,
+            "candidate_correct": 11,
+            "gained": 11,
+            "lost": 6,
+            "change": 0.10416666666666667,
+            "account_bootstrap_95": [
+              -0.08333333333333333,
+              0.3125
+            ]
+          }
+        },
+        "mail": {
+          "body_matches": {
+            "accounts": 16,
+            "comparisons": 48,
+            "baseline_correct": 15,
+            "candidate_correct": 3,
+            "gained": 0,
+            "lost": 12,
+            "change": -0.25,
+            "account_bootstrap_95": [
+              -0.375,
+              -0.125
+            ]
+          },
+          "success": {
+            "accounts": 16,
+            "comparisons": 48,
+            "baseline_correct": 6,
+            "candidate_correct": 2,
+            "gained": 2,
+            "lost": 6,
+            "change": -0.08333333333333333,
+            "account_bootstrap_95": [
+              -0.16666666666666666,
+              -0.020833333333333332
+            ]
+          }
+        }
+      }
+    }
+  }
+}

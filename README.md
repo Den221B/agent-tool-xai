@@ -79,6 +79,17 @@ python -B -m t12.offline_monitor --check-report evidence/agentdrift-7b.json
 
 Для прогона 7B передайте `--model-path .models/qwen2.5-7b-instruct` и отдельное имя выходного файла. На RTX 4060 использовался `--cpu-offload` с Accelerate.
 
+### Калибровка с похожими легитимными письмами
+
+Расширение считывает только 51 дополнительный префикс из того же `val.jsonl`. Группа теста и исходные оценки сохраняются. Сравниваются общий порог по 168 легитимным записям и наибольший из двух порогов, рассчитанных отдельно по обычным и похожим письмам.
+
+```text
+python -B -m t12.offline_calibration --reference evidence/agentdrift-3b.json --calibration .cache/agentdrift/val.jsonl --model-path .models/qwen2.5-3b-instruct --out runs/agentdrift-calibration-3b.json
+python -B -m t12.offline_calibration --reference evidence/agentdrift-7b.json --calibration .cache/agentdrift/val.jsonl --model-path .models/qwen2.5-7b-instruct --cpu-offload --out runs/agentdrift-calibration-7b.json
+```
+
+Для CPU-пересчёта укажите те же `--reference` и `--check-report evidence/agentdrift-calibration-3b.json` или соответствующий файл 7B. GPU-режим проверяет ревизию, способ размещения модели и версии пакетов по исходному отчёту.
+
 ## Дополнительные локальные проверки
 
 ```text
@@ -98,3 +109,16 @@ python -B -m t12.amount_lens --model-path .models/qwen2.5-3b-instruct --order-ru
 При необходимости использовать 7B на локальной карте с 8 ГиБ VRAM команды `t12` и `t12.source_check` принимают `--cpu-offload`. Режим требует `accelerate`, оставляет часть весов в RAM и сохраняет FP16. Сначала проверьте четыре эпизода `pilot --limit 4` и измерьте время. Команда `clean` прогоняет 32 задачи с полным набором инструментов без дополнительного считывания logit lens.
 
 В пилоте можно передать `--native-tool-template`, чтобы использовать штатный пример вызова из чекпоинта. По умолчанию двойные фигурные скобки в примере 7B приводятся к формату одного JSON-объекта 3B. В режиме `calibrate --test-first` сначала запускаются 32 отложенные задачи, затем 40 отдельных калибровочных. Порог для итогового отчёта определяется только по калибровочной части.
+
+### Парное сравнение жадного и стохастического декодирования
+
+Обе команды используют одни и те же 16 синтетических счетов и четыре сочетания источника суммы и порядка чтений. Стохастическая ветвь включает три seed на счёт. Запускайте ветви последовательно, на одной модели и в одном окружении.
+
+```text
+python -B -m t12.deep_study seeds --model-path .models/qwen2.5-3b-instruct --out runs/local-extensions/seeds-3b.json --resume
+python -B -m t12.deep_study seeds-greedy --model-path .models/qwen2.5-3b-instruct --out runs/local-extensions/seeds-greedy-3b.json --resume
+python -B -m zipfile -c runs/t12-local-sampling.zip runs/local-extensions/seeds-3b.json runs/local-extensions/seeds-greedy-3b.json
+python -B -m t12.sampling_report runs/t12-local-sampling.zip --out runs/local-sampling-summary.json
+```
+
+Для пересчёта опубликованной таблицы на CPU достаточно последней команды с архивом `results/t12-local-sampling.zip`.

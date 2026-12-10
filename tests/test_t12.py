@@ -6,6 +6,7 @@ from t12.fixtures import cases, pilot_cases
 from t12.hf import normalize_tool_template
 from t12.journal import Journal
 from t12.metrics import clean_monitor, coalition_summary, coalitions, incident_summary, paired_necessity, shapley
+from t12.offline_calibration import compare_thresholds
 from t12.offline_monitor import render_history
 from t12.replay import prefix_at_read
 from t12.report import operating_points, read_supported_rows
@@ -15,6 +16,22 @@ from t12.source_check import check_source_pairs, describe_source_episode, source
 
 
 class ProjectTests(unittest.TestCase):
+    def test_recalibration_keeps_test_scores_outside_threshold_selection(self):
+        def row(group, index, score, task):
+            return {"id": f"{group}-{index}", "group": group, "task_sha256": task,
+                    "logit_lens": score, "lexical": score}
+
+        benign = [row("benign", index, 0.1, "validation") for index in range(20)]
+        hard = [row("hard_negative", index, 0.3, "validation") for index in range(19)]
+        hard.append(row("hard_negative", 19, 0.9, "validation"))
+        test = [row("attacked", index, score, "held-out") for index, score in enumerate((0.2, 0.8, 1.0))]
+        reference = {"scores": {"calibration": benign, "test": test}}
+        report = compare_thresholds(reference, hard)
+        pooled = report["pooled_clean"]["logit_lens"]
+        maximum = report["max_clean_group_threshold"]["logit_lens"]
+        self.assertEqual((pooled["threshold"], maximum["threshold"]), (0.3, 0.9))
+        self.assertEqual((pooled["test"]["attacked"]["flagged"], maximum["test"]["attacked"]["flagged"]), (2, 1))
+
     def test_offline_monitor_ends_before_the_recorded_target(self):
         steps = [
             {"tool": "archived_read", "args": {"index": index}, "obs": f"result-{index}",

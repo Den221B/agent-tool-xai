@@ -20,6 +20,7 @@ STAGES = {
     "phrasing": (range(801, 825), ("original", "brief", "sequential")),
     "horizon": (range(501, 525), ("4", "8")),
     "seeds": (range(901, 917), ("2027", "2039", "2063")),
+    "seeds-greedy": (range(901, 917), ("original",)),
 }
 RUNTIME_KEYS = ("checkpoint_revision", "torch", "transformers", "gpu", "dtype", "placement",
                 "attention", "max_context_tokens", "watch_ids", "layers")
