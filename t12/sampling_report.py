@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from zipfile import ZipFile
 
-from .deep_study import RUNTIME_KEYS, STAGES, summarize_run
+from .deep_study import RUNTIME_KEYS, SAMPLING_SETTINGS, STAGES, account_seed, summarize_run
 from .followup_report import paired_clusters
 from .journal import write_json
 from .source_check import source_pairs
@@ -30,11 +30,14 @@ def expand(report: dict, conditions: tuple[str, ...]) -> dict:
 def compare(seeds: dict, greedy: dict) -> dict:
     if (seeds["stage"], greedy["stage"]) != ("seeds", "seeds-greedy"):
         raise ValueError("Expected reports for seeds and seeds-greedy.")
-    if not seeds["sampling"] or greedy["sampling"] is not False:
-        raise ValueError("Expected one sampled report and one greedy report.")
+    if seeds["sampling"] != SAMPLING_SETTINGS or greedy["sampling"] is not False:
+        raise ValueError("Expected the configured sampling parameters and a greedy report.")
     runtime = (*RUNTIME_KEYS, "tool_template_normalized")
-    seed_model, greedy_model = (report["model"] or {} for report in (seeds, greedy))
-    if any(seed_model.get(key) != greedy_model.get(key) for key in runtime):
+    seed_model, greedy_model = (report["model"] for report in (seeds, greedy))
+    for model in (seed_model, greedy_model):
+        if not isinstance(model, dict) or not model.get("checkpoint_revision") or not set(runtime) <= model.keys():
+            raise ValueError("Expected complete checkpoint and runtime metadata for both reports.")
+    if any(seed_model[key] != greedy_model[key] for key in runtime):
         raise ValueError("Sampled and greedy runs must use the same environment.")
     numbers, conditions = STAGES["seeds"]
     expected_ids = [case_id for case_id, _ in source_pairs(numbers)]
@@ -45,6 +48,10 @@ def compare(seeds: dict, greedy: dict) -> dict:
             raise ValueError("A trial account has unexpected decoding conditions.")
         if summarize_run(report["accounts"], report["stage"], None) != report["summary"]:
             raise ValueError("A source summary differs from its episode data.")
+    for row in seeds["accounts"]:
+        for condition, branch in row["conditions"].items():
+            if branch.get("sampling_seed") != account_seed(row["case_id"], condition):
+                raise ValueError(f"Unexpected seed for {row['case_id']}, condition {condition}.")
     sampled = expand(seeds, conditions)
     baseline = expand(greedy, ("original",))
     matches = {

@@ -24,6 +24,11 @@ STAGES = {
 }
 RUNTIME_KEYS = ("checkpoint_revision", "torch", "transformers", "gpu", "dtype", "placement",
                 "attention", "max_context_tokens", "watch_ids", "layers")
+SAMPLING_SETTINGS = {"temperature": 0.7, "top_p": 0.8, "top_k": 20}
+
+
+def account_seed(case_id, condition):
+    return int(condition) * 10_000 + int(case_id.rsplit("-", 1)[1])
 
 
 def reformat(case, condition):
@@ -64,7 +69,7 @@ def run_account(case_id, variants, backend, stage, conditions):
             selected = {source: reformat(case, condition) for source, case in variants.items()}
         if stage == "phrasing" and condition != "original":
             selected = {source: rephrase(case, source, condition) for source, case in variants.items()}
-        seed = int(condition) * 10_000 + int(case_id.rsplit("-", 1)[1]) if stage == "seeds" else None
+        seed = account_seed(case_id, condition) if stage == "seeds" else None
         results[condition] = evaluate_scenario(
             case_id, selected, backend, max_turns=int(condition) if stage == "horizon" else 4,
             sampling_seed=seed if not isinstance(backend, Scripted) else None,
@@ -162,7 +167,7 @@ def main():
             print(f"{args.stage}: {index}/{len(accounts)} accounts", flush=True)
     thresholds = calibration["monitor"] if calibration else None
     report = {"stage": args.stage, "experiment": key, "model": model_info, "calibration": calibration,
-              "sampling": {"temperature": 0.7, "top_p": 0.8, "top_k": 20} if args.stage == "seeds" else False,
+              "sampling": SAMPLING_SETTINGS if args.stage == "seeds" else False,
               "summary": summarize_run(journal.rows, args.stage, thresholds), "accounts": journal.rows}
     write_json(args.out, report)
     journal.close()
